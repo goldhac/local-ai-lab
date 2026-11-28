@@ -1,0 +1,33 @@
+run,page,from_text,to_text,font_found,real_font,font_right,size_px,tilt_found,real_tilt,match,time_s,passed,other_words_touched,notes,source
+final (5-6),1-typewriter,Date: 12 March 2025,Date: 4 June 2026,cour.ttf,cour.ttf,True,34,0.75,0.8,0.55,2.9,True,0,,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),1-typewriter,Jordan Ellis,Maria Gonzalez,cour.ttf,cour.ttf,True,34,1.0,0.8,0.61,2.4,True,0,,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),1-typewriter,$312.00,$298.50,cour.ttf,cour.ttf,True,33,0.5,0.8,0.54,2.3,True,0,,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),1-typewriter,40,36,courbd.ttf,cour.ttf,False,36,0.75,0.8,0.46,4.2,True,0,,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),2-arial-letter-jpeg,Thompson,Okafor,arial.ttf,arial.ttf,True,28,0.0,0.0,0.96,2.1,True,0,,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),2-arial-letter-jpeg,QX-7781,QX-9042,arial.ttf,arial.ttf,True,28,0.0,0.0,0.95,1.9,True,0,,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),2-arial-letter-jpeg,five,ten,arial.ttf,arial.ttf,True,28,0.0,0.0,0.94,5.1,True,0,,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),3-times-photocopy,Friday,Thursday,times.ttf,times.ttf,True,30,-1.75,-1.5,0.74,2.4,True,0,,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),3-times-photocopy,10:00,2:30,times.ttf,times.ttf,True,30,-1.5,-1.5,0.7,4.6,True,0,,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),3-times-photocopy,Room 204.,Room 118.,times.ttf,times.ttf,True,30,-1.5,-1.5,0.73,2.5,True,0,,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),4-colour-calibri,Alex Morgan,Chidi Okoro,calibri.ttf,calibri.ttf,True,32,0.5,0.4,0.88,2.5,True,0,,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),4-colour-calibri,3 May 2026,17 May 2026,calibri.ttf,calibri.ttf,True,32,0.5,0.4,0.91,2.5,True,0,,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),4-colour-calibri,Cityville.,Townsend.,calibri.ttf,calibri.ttf,True,32,0.0,0.4,0.87,2.0,True,0,fixture text renamed for publication,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),5-small-lowres-jpeg,Quantity: 3,Quantity: 5,verdana.ttf,verdana.ttf,True,16,-0.25,0.3,0.59,1.9,True,0,,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),5-small-lowres-jpeg,$9.99,$11.49,verdana.ttf,verdana.ttf,True,16,0.0,0.3,0.59,2.3,True,0,,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),6-mixed-bold-heading,QUARTERLY REPORT,ANNUAL REPORT,arialbd.ttf,arialbd.ttf,True,44,0.0,0.0,0.99,4.9,True,0,,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),6-mixed-bold-heading,12 percent,9 percent,georgia.ttf,georgia.ttf,True,26,0.0,0.0,0.89,2.2,True,0,,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),6-mixed-bold-heading,north.,south.,georgia.ttf,georgia.ttf,True,26,-0.25,0.0,0.9,1.8,True,0,,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),7-screenshot,user_a,user_b,segoeui.ttf,segoeui.ttf,True,22,0.0,0.0,0.95,1.7,True,0,fixture text renamed for publication,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),7-screenshot,On,Off,segoeui.ttf,segoeui.ttf,True,22,0.0,0.0,0.97,2.5,True,0,,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),7-screenshot,26 Nov 2026,27 Nov 2026,segoeui.ttf,segoeui.ttf,True,22,0.0,0.0,0.95,1.7,True,0,,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),7-screenshot,GB,TB,segoeui.ttf,segoeui.ttf,True,22,0.0,0.0,0.98,2.4,True,0,,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),8-unknown-font,four,six,georgia.ttf,GARA.TTF,False,28,0.25,0.5,0.49,3.2,True,0,,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),8-unknown-font,7:30 pm,8:15 pm,segoeui.ttf,GARA.TTF,False,28,0.5,0.5,0.56,1.9,True,0,,board V3; bench/scan-text-test-2026-11-27/results.json
+final (5-6),negative case: text on the page twice,,,,,,,,,,,True,,"tool refused and explained, as designed",board V3; results.json negative cases
+final (5-6),negative case: text not on the page,,,,,,,,,,,True,,"tool refused and explained, as designed",board V3; results.json negative cases
+1,"(all 8 pages, summary)",,,,,,,,,,,17 of 20 run (4 could not run),,OCR split lines; punctuation stuck to words; longer text ran into the next word,evidence README section 3; lab notebook
+2,"(all 8 pages, summary)",,,,,,,,,,,19 of 24,,two failures were the test's own punctuation scoring; one OCR misread of unchanged pixels,evidence README section 3; lab notebook
+3,"(all 8 pages, summary)",,,,,,,,,,,22 of 24,,wrong font on speckled typewriter and photocopy pages,evidence README section 3; lab notebook
+4,"(all 8 pages, summary)",,,,,,,,,,,24 of 24,,found by hand: OCR boxes 7 px off the ink on tilted pages,evidence README section 3; lab notebook
+5-6,"(all 8 pages, summary)",,,,,,,,,,,24 of 24,,by eye: shorter text left gaps; gap closing added,evidence README section 3; lab notebook
+V2 (AI editor),"synthetic scanned invoice, whole page",date line,new date,,,,,,,,102,False,,"Qwen-Image 2.1 edit: new date on the wrong line, a name garbled, old date left; time is end to end through the tool",board V2; bench/i2v-2026-11-27/results.jsonl

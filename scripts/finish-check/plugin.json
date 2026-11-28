@@ -1,0 +1,5 @@
+{
+  "name": "finish-check",
+  "version": "0.1.0",
+  "description": "Before the local model ends a turn in which it wrote a document, make it check citations, numbers, length and originality once"
+}

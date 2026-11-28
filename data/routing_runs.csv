@@ -1,0 +1,32 @@
+date,client,task,tracked_files,decided_by,route,runs,outcome,claude_seconds,total_seconds,cost_usd,files_changed,source
+2026-11-22,chat page,144 KB source file question,n/a,model (direct ask_claude),read,1,correct,about 15,22,,0,"PLAN.md What the model can do besides chat (lines 323, 341)"
+2026-11-22,Goose CLI (rig),R1 tweak in 2 files,small,written rule (.goosehints),local,3,stayed local 3 of 3; tests pass,,14 to 57,,2,PLAN.md Handing work to Claude from Goose (lines 586-600)
+2026-11-22,Goose CLI (rig),R2 whole-project question,177,written rule (.goosehints),read,1,Claude read-only; good overview,35,295,0.54,0,PLAN.md Handing work to Claude from Goose (lines 586-600)
+2026-11-22,Goose CLI (rig),R2 whole-project question on toy projects,6 and 20,written rule (.goosehints),local,2,stayed local; answered correctly,,,,0,PLAN.md Handing work to Claude from Goose (lines 586-600)
+2026-11-22,Goose CLI (rig),R3 print to logging in 19 files,19+,written rule (.goosehints),local,2,stayed local 2 of 2 (model: 19 files is manageable); tests pass,,133; 618,,19,PLAN.md Handing work to Claude from Goose (lines 586-600)
+2026-11-22,Goose CLI (rig),R4 = R3 with claude: prefix,19+,written rule + prefix,change,1,tests pass; model committed unasked,57,82,0.32,19,PLAN.md Handing work to Claude from Goose (lines 586-600)
+2026-11-22,Goose CLI (rig),R1 tweak in 2 files,small,router.py,local,2,tests pass,,18; 18,,2,PLAN.md lines 622-628
+2026-11-22,Goose CLI (rig),R3 print to logging in 19 files,19+,router.py,change,1,tests pass,54,64,0.30,19,PLAN.md lines 622-628
+2026-11-22,Goose CLI (rig),R2 whole-project question,177,router.py,read,1,answer,30,48,0.34,0,PLAN.md lines 622-628
+2026-11-22,Goose CLI (rig),R3 with uncommitted work,19+,router.py,change (refused),1,ask_claude refused the dirty tree; nothing touched; model asked to commit first,,,,0,PLAN.md lines 622-628
+2026-11-22,router (classification only),14 sample requests,177,router.py,mixed,14,14 of 14 as intended after one wording fix,,1.3 to 2.3 per call,,,PLAN.md lines 622-628
+2026-11-22,Goose desktop window,overview question,177,router.py,read,1,answer; no approval asked,31,48,0.34,0,PLAN.md lines 630-644
+2026-11-22,Goose desktop window,header comment on every src .js file (classifier: 54 files),177,router.py,change,1,12 files changed (33 already had one); tests 512 pass 1 fail as before; 1 unreported whitespace edit,99,,0.59,12,PLAN.md lines 630-644
+2026-11-22,Pi,small 2-file feature,small,router.py,local,1,done,,18,,2,PLAN.md lines 649-663
+2026-11-22,Pi,print to logging in 19 files,19+,router.py,change,1,tests pass; no print left; Pi ran the tests,66,78,0.33,19,PLAN.md lines 649-663
+2026-11-22,Pi,whole-project question,177,router.py,read,1,answer,39,59,0.44,0,PLAN.md lines 649-663
+2026-11-22,Pi,one-file question with real config,n/a,router.py,local,1,answer,,11,,0,PLAN.md lines 649-663
+2026-11-22,Pi,next classification after switching from Goose,n/a,router.py,n/a,1,slower once while the model re-reads the other app's prompt,,5 to 11,,,PLAN.md lines 649-663
+2026-11-22,direct calls,two ask_claude calls with session,n/a,direct,read,1,same session; recalled the first call,,6,0.03,0,PLAN.md The remaining untested items (lines 665-690)
+2026-11-22,Pi,overview (turn 1 of 3),177,router.py,read,1,answer,,,,0,PLAN.md The remaining untested items (lines 665-690)
+2026-11-22,Pi,SPDX line on every src .js file (turn 2; classifier: 57 files),177,router.py,change,1,45 files; 45 lines added; 0 removed; 97 Claude turns; npm test 512 pass 1 fail as before,146,,about 0.75,45,PLAN.md The remaining untested items (lines 665-690)
+2026-11-22,Pi,claude: riskiest of the changed files (turn 3),177,prefix,read,1,answered from the session without re-reading,9,,,0,PLAN.md The remaining untested items (lines 665-690)
+2026-11-22,direct,edit job with CLAUDE_TIMEOUT set to 30 s,n/a,direct,change,1,stopped at the limit; no process left; 6 edited files left uncommitted; next job refused,30,,,6,PLAN.md The remaining untested items (lines 665-690)
+2026-11-23,Goose CLI (rig),H2 claude: with Claude refusing and Codex out of usage (both stubbed),n/a,router.py (prefix fix),read,2,2 of 2 told the user and answered from the PDF; 1 of 2 tried Codex,,41; 189,,0,PLAN.md Doing it itself (lines 910-917)
+2026-11-23,Goose CLI (rig),H2 in the stock vs heretic A/B,n/a,router.py,read,6,3 of 3 on both models; Codex tried automatically,,about 24 to 48,,0,PLAN.md Stock vs heretic A/B (lines 919-925)
+2026-11-23,Goose,delegate job on Claude,scratch repo,model (delegate tool),background job,1,check passed,about 20,,,,PLAN.md Background hand-offs (lines 517-531)
+2026-11-23,Goose,delegate job on Codex then finish_job merge,scratch repo,model (delegate tool),background job,1,function added; check passed; merge landed,,about 60,,,PLAN.md Background hand-offs (lines 517-531)
+2026-11-23,Goose,tool choice for delegate / jobs / finish_job,n/a,model,n/a,6,right tool 6 of 6,,,,,PLAN.md Background hand-offs (lines 517-531)
+2026-11-26,Goose and Pi,tool calls through 8081 after the port clash fix,n/a,router.py,n/a,3,3 of 3 passed,,,,,PLAN.md lines 1173-1177
+2026-11-26,Pi,classification call on PolyStrata,n/a,router.py,n/a,1,classification time,,3.7,,,PLAN.md lines 1224-1258
+2026-11-27,cold start,router up after boot; ready request through it,n/a,router.py,n/a,1,router up at 65 to 66 s; ready answered in 1 s,,1,,,PLAN.md Restart checks (lines 1974-1980)

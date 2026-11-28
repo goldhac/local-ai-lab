@@ -1,0 +1,48 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"${PLUGIN_ROOT}/scripts/finish_check.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"${PLUGIN_ROOT}/scripts/finish_check.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"${PLUGIN_ROOT}/scripts/finish_check.py\"",
+            "timeout": 400
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"${PLUGIN_ROOT}/scripts/finish_check.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

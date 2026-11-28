@@ -1,0 +1,35 @@
+date,model,mode,resolution,seconds,frames,steps,stages,prompt,gen_time_s,timing,peak_vram_mib,vram_after_mib,peak_temp_c,result,source
+2026-11-27,LTX-2.5 distilled int8,text-to-video,768x448,4,97,8,1,barista,63.8,render only (first clip of the batch),,6692,,ok,board test 18; bench/ltx-video/times-768x448-4s.json
+2026-11-27,LTX-2.5 distilled int8,text-to-video,768x448,4,97,8,1,fox,36.0,render only,,6464,,ok,board test 18; bench/ltx-video/times-768x448-4s.json
+2026-11-27,LTX-2.5 distilled int8,text-to-video,1280x704,5,121,8,1,barista,102.9,render only (first clip of the batch),,5116,,ok,board test 18; bench/ltx-video/times-1280x704-5s.json
+2026-11-27,LTX-2.5 distilled int8,text-to-video,1280x704,5,121,8,1,fox,83.4,render only,,5275,,ok,board test 18; bench/ltx-video/times-1280x704-5s.json
+2026-11-27,LTX-2.5 distilled int8,text-to-video,1280x704,10,241,8,1,barista,206.1,render only (first clip of the batch),,5162,,ok,board test 18; bench/ltx-video/times-1280x704-10s.json
+2026-11-27,LTX-2.5 distilled int8,text-to-video,1280x704,10,241,8,1,fox,178.2,render only,,5122,,ok,board test 18; bench/ltx-video/times-1280x704-10s.json
+2026-11-27,LTX-2.5 distilled int8,text-to-video,768x448,20,481,8,1,barista,147.8,render only (first clip of the batch),,6181,,ok,board test 18; bench/ltx-video/times-768x448-20s.json
+2026-11-27,LTX-2.5 distilled int8,text-to-video,768x448,20,481,8,1,fox,124.6,render only,,6181,,ok,board test 18; bench/ltx-video/times-768x448-20s.json
+2026-11-27,LTX-2.5 distilled int8,text-to-video,768x448,40,961,8,1,barista,325,render only,11736,,71,ok,video ceiling tests; bench/ltx-video/max-length.json
+2026-11-27,LTX-2.5 distilled int8,text-to-video,768x448,60,1441,8,1,barista,,render only,,,,refused by ComfyUI before rendering (HTTP 400; audio latent max 1000 frames),video ceiling tests; bench/ltx-video/max-length.json
+2026-11-27,LTX-2.5 distilled int8,text-to-video,1280x704,20,481,8,1,barista,488,render only,11463,,73,ok,video ceiling tests; bench/ltx-video/max-length.json
+2026-11-27,LTX-2.5 distilled int8,text-to-video,1280x704,30,721,8,1,barista,918,render only,11742,,73,ok,video ceiling tests; bench/ltx-video/max-length.json
+2026-11-27,LTX-2.5 distilled int8,text-to-video,1536x864,5,121,8,1,barista,141,render only,11409,,72,ok,video ceiling tests; bench/ltx-video/max-quality.json
+2026-11-27,LTX-2.5 distilled int8,text-to-video,1920x1088,5,121,8,1,barista,219,render only,11452,,73,ok,video ceiling tests; bench/ltx-video/max-quality.json
+2026-11-27,LTX-2.5 distilled int8,text-to-video,768x448,41,985,8,1,barista,323,render only,11460,,71,ok,video ceiling tests; bench/ltx-video/max-quality.json
+2026-11-27,LTX-2.5 distilled int8,text-to-video,2560x1440,5,121,8,1,barista,554,render only,11450,,73,ok,video ceiling tests; bench/ltx-video/max-quality-2.json
+2026-11-27,LTX-2.5 distilled int8,text-to-video,3840x2176,5,121,8,1,barista,1200,render only,11805,,49,not finished at the 1200 s limit,video ceiling tests; bench/ltx-video/max-quality-2.json
+2026-11-27,LTX-2.5 distilled int8,text-to-video,1280x704,5,121,8+3,2,barista,88,render only,11561,,64,ok,board test 18e; bench/ltx-video/two-stage.json
+2026-11-27,LTX-2.5 distilled int8,text-to-video,1280x704,5,121,8+3,2,fox,70,render only,11449,,67,ok,board test 18e; bench/ltx-video/two-stage.json
+2026-11-27,LTX-2.5 distilled int8,text-to-video,1920x1088,5,121,8+3,2,barista,159,render only,11427,,72,ok,board test 18e; bench/ltx-video/two-stage.json
+2026-11-27,LTX-2.5 distilled int8,text-to-video,1920x1088,5,121,8,1,barista,220,render only,11460,,72,ok,board test 18e; bench/ltx-video/two-stage.json
+2026-11-27,LTX-2.5 distilled int8,text-to-video,1920x1088,5,121,8+3,2,fox,158,render only,11426,,73,ok,board test 18e; bench/ltx-video/two-stage.json
+2026-11-27,LTX-2.5 distilled int8,text-to-video,1920x1088,5,121,8,1,fox,220,render only,11437,,71,ok,board test 18e; bench/ltx-video/two-stage.json
+2026-11-27,MiniMax H3-Tiny int8 + 8-step turbo LoRA,text-to-video,1280x704,5,124,8,1,barista,353,"render only (model init 59 s, then about 34 s a step); peak VRAM logged as 11.5 GB",,,72,ok,"board test 20; lab notebook, Test 20 first clip"
+2026-11-27,MiniMax H3-Tiny int8 + 8-step turbo LoRA,text-to-video,1280x704,5,124,8,1,fox,323,render only,11429,,72,ok,board test 20; bench/h3-video/h3-tiny-part2.json; unattended night run
+2026-11-27,"MiniMax H3-Tiny int8 (20 steps, no LoRA)",text-to-video,1280x704,5,124,20,1,barista,662,render only,11597,,74,ok,board test 20; bench/h3-video/h3-tiny-part2.json; unattended night run
+2026-11-27,MiniMax H3 full int8 + 8-step turbo LoRA,text-to-video,1280x704,5,124,8,1,barista,350,render only,11418,,73,ok,board test 19; bench/h3-video/h3-full.json; unattended night run
+2026-11-27,MiniMax H3 full int8 + 8-step turbo LoRA,text-to-video,1280x704,5,124,8,1,fox,340,render only,11445,,73,ok,board test 19; bench/h3-video/h3-full.json; unattended night run
+2026-11-27,LTX-2.5 distilled int8,text-to-video,1280x704,5,,8,1,,155,end to end through the MCP tool (includes chat-model unload and reload),,,,ok,video wired into the picture tool; MCP path as client goose
+2026-11-27,LTX-2.5 distilled int8,text-to-video,800x480,20,,8,1,barista,196,end to end through the MCP tool (includes chat-model unload and reload),,,,ok,"longer clips test, through the tool"
+2026-11-27,LTX-2.5 distilled int8,text-to-video,1280x704,15,,8+3,2,musician,266,end to end through the MCP tool (includes chat-model unload and reload),,,,ok,tool switched to two stages; MCP path as client goose
+2026-11-27,LTX-2.5 distilled int8,text-to-video,1280x704,5,,8+3,2,candle,133,end to end through the MCP tool (includes chat-model unload and reload),,,,ok,"restart checks, Goose desktop window"
+2026-11-27,LTX-2.5 distilled int8,picture-to-video,704x1280,5,,8+3,2,explorer character,264,end to end through the MCP tool (includes chat-model unload and reload),,,,ok,board V1; bench/i2v-2026-11-27/results.jsonl
+2026-11-28,MiniMax H3-Tiny int8 + 8-step turbo LoRA,text-to-video (tool quality=high),1280x704,5,,8,1,street-food vendor,355,end to end through the MCP tool (includes chat-model unload and reload),,,,ok,"lab notebook, high-quality video option checked (2026-11-28 1:15 am)"

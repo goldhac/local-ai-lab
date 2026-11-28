@@ -1,0 +1,30 @@
+kind,id,date,change,runs,run_seconds,slips_caught,false_alarms,flags,outcome,source
+round,baseline-heretic,2026-11-23,prompt rules only,1,553,,,,one page; hand score about 75,PLAN.md Stock vs heretic A/B (lines 919-925)
+round,baseline-stock,2026-11-23,prompt rules only; stock model,1,898,,,,one page; hand score about 69; repeated a unit mistake,PLAN.md Stock vs heretic A/B (lines 919-925)
+round,1,2026-11-24,finish-check Stop hook (page/word counts + 4-point check); section labels; top-of-mind,2,848; 1112,,,,hand scores about 81 and 82; prompt examples reused,"PLAN.md Goose fixes, round 1 (lines 927-935)"
+round,1-thinking-4096,2026-11-24,thinking budget 4096,2,500; 1567,,,,about 76 (1 page) and about 68 (2 pages); reverted,"PLAN.md Goose fixes, round 1 (lines 927-935)"
+round,2,2026-11-24,audit.py inside the hook; table OCR,2,771; timed out at 1800,,,H1 0 invented,overlapping lines; text off the page; Word hangs,PLAN.md Round 2 (lines 972-989)
+round,3,2026-11-24,make_pdf; layout check; Word guard,3,872; timed out; 1333,,,0 / 2 / 0,misquote; simulated called measured,PLAN.md Round 3 (lines 991-1007)
+round,4,2026-11-24,misquote check,3,677; 169; 257,,,0 / 0 / 0,wrong unit; general-knowledge numbers,PLAN.md Round 4 (lines 1009-1020)
+round,5,2026-11-24,unit check,3,1125; 1427; timed out at 1800,,,0 / 0 / 1,39-call make_pdf length loop,PLAN.md Round 5 (lines 1022-1031)
+round,6,2026-11-24,make_pdf says how many words to cut,3,401; 563; 982,,,0 / 0 / 0,comprehension slips only; make_pdf calls 8 / 4 / 19,PLAN.md Round 6 (lines 1033-1042)
+round,7,2026-11-24,cove.py claim-by-claim check,3,550; 1141; 1483,,,CoVe 0 / 2 / 2,one rewritten sentence wrong; one wrong ratio,PLAN.md Round 7 (lines 1044-1063)
+round,8,2026-11-24,CoVe re-checks rewritten sentences; make_pdf heading fix,3,716; 1245; 612,,,CoVe 1 / 2 / 0,invented energy constants,PLAN.md Round 8 (lines 1065-1073)
+round,9,2026-11-24,energy-constant check,3,863; 1307; 853,,1,CoVe 2 / 0 / 2,2 wrong labels; 1 run clean,PLAN.md Round 9 (lines 1075-1084)
+round,figure-reading,2026-11-24,read_figure available,1,838,,0,CoVe 0 of 19 sentences in 272 s,read_figure never called; 2 errors found by hand,PLAN.md Figure reading (lines 1086-1112)
+round,contract-v3,2026-11-24,hook rewritten by another agent (verification-contract-v3),1,3024,,,8 blocks,never passed; CoVe never ran; rolled back,PLAN.md lines 1125-1136; VERIFICATION-RESULTS-2026-11-24.md
+checker_design,supported-contradicted-no-thinking,2026-11-24,SUPPORTED/CONTRADICTED verdict; no thinking,56 sentences,,1 of 4,,,,PLAN.md Round 7 (lines 1044-1063)
+checker_design,supported-contradicted-600,2026-11-24,same; 600 thinking tokens,56 sentences,,1 to 2 of 4,,,,PLAN.md Round 7 (lines 1044-1063)
+checker_design,factored-cove,2026-11-24,factored CoVe (question; answer without the claim; compare),56 sentences,,a different 1 of 4,1 in 11,,,PLAN.md Round 7 (lines 1044-1063)
+checker_design,combined,2026-11-24,both together,56 sentences,300 to 360 per critique,3 of 4,9,,,PLAN.md Round 7 (lines 1044-1063)
+checker_design,wrong-only-1024 (kept),2026-11-24,WRONG only if a passage directly contradicts; 1024 thinking tokens,56 sentences,240 to 270 per critique,3 of 4,1,,kept; as a second pass on the 11 combined flags it kept 3 real and dropped 8 false,PLAN.md Round 7 (lines 1044-1063)
+auditor_check,unsourced-numbers-and-citations,2026-11-24,audit.py numbers and citations,12 hand-checked flags,,8,4,,multi-cite case then fixed,PLAN.md How runs are scored now (lines 941-951)
+auditor_check,copied-wording,2026-11-24,audit.py copy check,7 flags,,,,5 of 7 were the task prompt's own examples,copy check moved off the paper itself,PLAN.md How runs are scored now (lines 941-951)
+auditor_check,misquotes,2026-11-24,audit.py misquotes,5 past critiques; 9 pre-tuning runs,,,,1 of 5; 5 of 9,,PLAN.md Rounds 3 and 4 (lines 991-1020)
+auditor_check,unit-swaps,2026-11-24,audit.py unit_swaps,16 past critiques,,1,0,1,,PLAN.md Round 4 (lines 1009-1020)
+auditor_check,strict-number-with-unit (dropped),2026-11-24,every number-with-unit must appear with that unit,19 past critiques,,,,,too noisy; dropped,PLAN.md Round 5 (lines 1022-1031)
+auditor_check,energy-constants,2026-11-24,audit.py energy_constants,31 past critiques,,7,2,9,,PLAN.md Round 8 (lines 1065-1073)
+grader_noise,regrade-critique-1,2026-11-24,fresh blind re-grade of the same critique,2,,,,,51 then 54,PLAN.md Blind grading (lines 1113-1130 and 1149)
+grader_noise,regrade-critique-3,2026-11-24,fresh blind re-grade of the same critique,2,,,,,63 then 65,PLAN.md Blind grading (lines 1113-1130 and 1149)
+score_runs,H1-summaries,2026-11-28,score_runs.py with that day's audit.py,14 folders,,,,7 with 0 invented; 0 copied; 0 layout,,score_runs.py rerun 2026-11-28
+score_runs,critique-3,2026-11-28,score_runs.py with that day's audit.py,34 folders,,,,13 with 0 invented; 9 copied; 4 layout,,score_runs.py rerun 2026-11-28

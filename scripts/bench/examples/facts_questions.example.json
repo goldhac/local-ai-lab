@@ -1,0 +1,8 @@
+{
+  "documents": {"license": "../../../LICENSE"},
+  "questions": [
+    ["license", "Which licence is this text?", ["\bMIT\b"], []],
+    ["license", "In what year does the copyright line start?", ["\b2026\b"], []],
+    ["license", "What GPU does the document recommend?", ["NOT_STATED"], ["RTX|Radeon|Arc"]]
+  ]
+}

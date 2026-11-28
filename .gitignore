@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.log
+config.env
+gpu.lock
+scripts/handoffs/
+scripts/claude-work/
