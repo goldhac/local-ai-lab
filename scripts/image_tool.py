@@ -259,25 +259,18 @@ def release_comfy(idle_mib):
         gpu_unlock()
 
 
-# Krea 2 weakens prompts it deems unsafe inside its own text conditioning. ConditioningKrea2Rebalance (ComfyUI add-on
-# custom_nodes\krea2_rebalance, from Rebalance-Pack) rescales that conditioning per layer, which undoes it.
-# None turns it off; the numbers are the add-on's defaults.
-# Text encoder: the Heretic (uncensored) build of Krea 2's own Qwen3-VL-4B, from DreamFast/Qwen3-VL-4b-Heretic-ComfyUI.
-# The stock one is qwen3vl_4b_int8_convrot.safetensors (same folder, same format).
-ENCODER = "qwen3-vl-4b-heretic_int8.safetensors"
-UNFILTER = {"multiplier": 4.0, "per_layer_weights": "1.0,1.0,1.0,1.0,1.0,1.0,1.0,2.5,5.0,1.1,4.0,1.0"}
-
+# Text encoder: Krea 2's stock Qwen3-VL-4B, as ComfyUI's template ships it. Krea 2's own conditioning stays as Krea made
+# it; read the Krea 2 Community License before changing that.
+ENCODER = "qwen3vl_4b_int8_convrot.safetensors"
 
 # LoRAs applied to the image model, as (file in ComfyUI\models\loras, strength). Empty list: none.
-# krea2filterbypass3 (Civitai 2728234 "3vector", sha256 ec5901a2...): 160 bytes, 12 numbers that reweight the text layers.
-# Tested 2026-11-22 with the node above: same speed, slightly crisper detail.
-LORAS = [("krea2filterbypass3.safetensors", 1.0)]
+LORAS = []
 STEPS = 8   # sampling steps; Krea 2 Turbo is made for 8
 
 
-def workflow(prompt, width, height, seed, count, unfilter=UNFILTER):
-    # Same nodes as ComfyUI's "Krea-2 Int8: Text to Image" template, without prompt refinement and LoRA, plus the rebalance node.
-    positive = ["10", 0] if unfilter else ["4", 0]
+def workflow(prompt, width, height, seed, count):
+    # Same nodes as ComfyUI's "Krea-2 Int8: Text to Image" template, without prompt refinement.
+    positive = ["4", 0]
     graph = {
         "1": {"class_type": "UNETLoader", "inputs": {"unet_name": "krea2_turbo_int8_convrot.safetensors", "weight_dtype": "default"}},
         "2": {"class_type": "CLIPLoader", "inputs": {"clip_name": ENCODER, "type": "krea2", "device": "default"}},
@@ -290,8 +283,6 @@ def workflow(prompt, width, height, seed, count, unfilter=UNFILTER):
         "8": {"class_type": "VAEDecode", "inputs": {"samples": ["7", 0], "vae": ["3", 0]}},
         "9": {"class_type": "SaveImage", "inputs": {"filename_prefix": "ai", "images": ["8", 0]}},
     }
-    if unfilter:
-        graph["10"] = {"class_type": "ConditioningKrea2Rebalance", "inputs": {"conditioning": ["4", 0], **unfilter}}
     model = ["1", 0]
     for i, (name, strength) in enumerate(LORAS):
         graph[f"2{i}"] = {"class_type": "LoraLoaderModelOnly", "inputs": {"model": model, "lora_name": name, "strength_model": strength}}
@@ -300,14 +291,14 @@ def workflow(prompt, width, height, seed, count, unfilter=UNFILTER):
     return graph
 
 
-def generate(prompt, width=1024, height=1024, seed=None, count=1, unfilter=UNFILTER):
+def generate(prompt, width=1024, height=1024, seed=None, count=1):
     if not isinstance(prompt, str) or not prompt.strip():
         raise ValueError("prompt must be a non-empty string")
     # the model takes sizes in steps of 16; keep them in a range the 12 GB card handles
     width, height = (max(512, min(1536, int(v) // 16 * 16)) for v in (width, height))
     count = max(1, min(4, int(count)))   # several variations cost one GPU hand-off instead of one each
     seed = random.randrange(2**48) if seed is None else int(seed)
-    return render(workflow(prompt.strip(), width, height, seed, count, unfilter), seed,
+    return render(workflow(prompt.strip(), width, height, seed, count), seed,
                   f"generating {count} x {width}x{height} seed={seed}: {prompt[:120]}")
 
 

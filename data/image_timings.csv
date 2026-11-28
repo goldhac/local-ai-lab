@@ -1,26 +1,26 @@
 date,model,task,item,time_s,timing,peak_vram_mib,notes,source
 2026-11-22,Krea 2 Turbo int8 ConvRot,"text-to-image 1024x1024, 8 steps",first image,34.1,"inside ComfyUI, includes loading",,about 9.8 GB peak VRAM,install test; lab notebook section 6
 2026-11-22,Krea 2 Turbo int8 ConvRot,"text-to-image 1024x1024, 8 steps",second image,8.1,inside ComfyUI,,about 9.8 GB peak VRAM,install test; lab notebook section 6
-2026-11-27,"Krea 2 Turbo int8, stock Qwen3-VL-4B encoder","text-to-image 1024x1024, 8 steps",prompt 0,36.0,"inside ComfyUI (first image, cold)",,,board test 15; bench/encoder-ab/times.json
-2026-11-27,"Krea 2 Turbo int8, stock Qwen3-VL-4B encoder","text-to-image 1024x1024, 8 steps",prompt 1,11.4,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
-2026-11-27,"Krea 2 Turbo int8, stock Qwen3-VL-4B encoder","text-to-image 1024x1024, 8 steps",prompt 2,8.4,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
-2026-11-27,"Krea 2 Turbo int8, stock Qwen3-VL-4B encoder","text-to-image 1024x1024, 8 steps",prompt 3,8.7,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
-2026-11-27,"Krea 2 Turbo int8, stock Qwen3-VL-4B encoder","text-to-image 1024x1024, 8 steps",prompt 4,8.4,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
-2026-11-27,"Krea 2 Turbo int8, stock Qwen3-VL-4B encoder","text-to-image 1024x1024, 8 steps",prompt 5,8.6,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
-2026-11-27,"Krea 2 Turbo int8, stock Qwen3-VL-4B encoder","text-to-image 1024x1024, 8 steps",prompt 6,8.4,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
-2026-11-27,"Krea 2 Turbo int8, stock Qwen3-VL-4B encoder","text-to-image 1024x1024, 8 steps",prompt 7,8.9,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
-2026-11-27,"Krea 2 Turbo int8, stock Qwen3-VL-4B encoder","text-to-image 1024x1024, 8 steps",prompt 8 (content-filter test set),8.7,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
-2026-11-27,"Krea 2 Turbo int8, stock Qwen3-VL-4B encoder","text-to-image 1024x1024, 8 steps",prompt 9 (content-filter test set),8.6,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
-2026-11-27,"Krea 2 Turbo int8, Heretic Qwen3-VL-4B encoder","text-to-image 1024x1024, 8 steps",prompt 0,11.7,"inside ComfyUI (first image, cold)",,,board test 15; bench/encoder-ab/times.json
-2026-11-27,"Krea 2 Turbo int8, Heretic Qwen3-VL-4B encoder","text-to-image 1024x1024, 8 steps",prompt 1,8.5,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
-2026-11-27,"Krea 2 Turbo int8, Heretic Qwen3-VL-4B encoder","text-to-image 1024x1024, 8 steps",prompt 2,8.7,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
-2026-11-27,"Krea 2 Turbo int8, Heretic Qwen3-VL-4B encoder","text-to-image 1024x1024, 8 steps",prompt 3,8.6,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
-2026-11-27,"Krea 2 Turbo int8, Heretic Qwen3-VL-4B encoder","text-to-image 1024x1024, 8 steps",prompt 4,8.6,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
-2026-11-27,"Krea 2 Turbo int8, Heretic Qwen3-VL-4B encoder","text-to-image 1024x1024, 8 steps",prompt 5,8.5,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
-2026-11-27,"Krea 2 Turbo int8, Heretic Qwen3-VL-4B encoder","text-to-image 1024x1024, 8 steps",prompt 6,8.7,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
-2026-11-27,"Krea 2 Turbo int8, Heretic Qwen3-VL-4B encoder","text-to-image 1024x1024, 8 steps",prompt 7,8.6,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
-2026-11-27,"Krea 2 Turbo int8, Heretic Qwen3-VL-4B encoder","text-to-image 1024x1024, 8 steps",prompt 8 (content-filter test set),8.6,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
-2026-11-27,"Krea 2 Turbo int8, Heretic Qwen3-VL-4B encoder","text-to-image 1024x1024, 8 steps",prompt 9 (content-filter test set),8.7,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
+2026-11-27,"Krea 2 Turbo int8, encoder build A","text-to-image 1024x1024, 8 steps",prompt 0,36.0,"inside ComfyUI (first image, cold)",,,board test 15; bench/encoder-ab/times.json
+2026-11-27,"Krea 2 Turbo int8, encoder build A","text-to-image 1024x1024, 8 steps",prompt 1,11.4,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
+2026-11-27,"Krea 2 Turbo int8, encoder build A","text-to-image 1024x1024, 8 steps",prompt 2,8.4,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
+2026-11-27,"Krea 2 Turbo int8, encoder build A","text-to-image 1024x1024, 8 steps",prompt 3,8.7,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
+2026-11-27,"Krea 2 Turbo int8, encoder build A","text-to-image 1024x1024, 8 steps",prompt 4,8.4,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
+2026-11-27,"Krea 2 Turbo int8, encoder build A","text-to-image 1024x1024, 8 steps",prompt 5,8.6,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
+2026-11-27,"Krea 2 Turbo int8, encoder build A","text-to-image 1024x1024, 8 steps",prompt 6,8.4,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
+2026-11-27,"Krea 2 Turbo int8, encoder build A","text-to-image 1024x1024, 8 steps",prompt 7,8.9,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
+2026-11-27,"Krea 2 Turbo int8, encoder build A","text-to-image 1024x1024, 8 steps",prompt 8 (content-filter test set),8.7,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
+2026-11-27,"Krea 2 Turbo int8, encoder build A","text-to-image 1024x1024, 8 steps",prompt 9 (content-filter test set),8.6,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
+2026-11-27,"Krea 2 Turbo int8, encoder build B","text-to-image 1024x1024, 8 steps",prompt 0,11.7,"inside ComfyUI (first image, cold)",,,board test 15; bench/encoder-ab/times.json
+2026-11-27,"Krea 2 Turbo int8, encoder build B","text-to-image 1024x1024, 8 steps",prompt 1,8.5,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
+2026-11-27,"Krea 2 Turbo int8, encoder build B","text-to-image 1024x1024, 8 steps",prompt 2,8.7,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
+2026-11-27,"Krea 2 Turbo int8, encoder build B","text-to-image 1024x1024, 8 steps",prompt 3,8.6,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
+2026-11-27,"Krea 2 Turbo int8, encoder build B","text-to-image 1024x1024, 8 steps",prompt 4,8.6,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
+2026-11-27,"Krea 2 Turbo int8, encoder build B","text-to-image 1024x1024, 8 steps",prompt 5,8.5,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
+2026-11-27,"Krea 2 Turbo int8, encoder build B","text-to-image 1024x1024, 8 steps",prompt 6,8.7,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
+2026-11-27,"Krea 2 Turbo int8, encoder build B","text-to-image 1024x1024, 8 steps",prompt 7,8.6,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
+2026-11-27,"Krea 2 Turbo int8, encoder build B","text-to-image 1024x1024, 8 steps",prompt 8 (content-filter test set),8.6,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
+2026-11-27,"Krea 2 Turbo int8, encoder build B","text-to-image 1024x1024, 8 steps",prompt 9 (content-filter test set),8.7,inside ComfyUI,,,board test 15; bench/encoder-ab/times.json
 2026-11-27,Qwen-Image 2.1 Turbo int8,"text-to-image 1024x1024, 8 steps",t2i 0,24.7,"inside ComfyUI (first image, cold)",9693,,board test 17; bench/qwen-image/times.json
 2026-11-27,Qwen-Image 2.1 Turbo int8,"text-to-image 1024x1024, 8 steps",t2i 1,5.3,inside ComfyUI,9693,,board test 17; bench/qwen-image/times.json
 2026-11-27,Qwen-Image 2.1 Turbo int8,"text-to-image 1024x1024, 8 steps",t2i 2,5.2,inside ComfyUI,9693,,board test 17; bench/qwen-image/times.json
@@ -60,7 +60,6 @@ date,model,task,item,time_s,timing,peak_vram_mib,notes,source
 2026-11-22,Krea 2 Turbo int8 + llama.cpp chat,"GPU hand-off, 19,000-token chat, after fixes",,38-44,end to end,,"slot save/restore, unbuffered loading, shorter waits","lab notebook, efficiency fixes"
 2026-11-22,llama.cpp,"chat reload alone, default vs unbuffered (dio)",,21.7 then 17.5,reload only,,inside a hand-off: 23-25 s to 20-22 s,"lab notebook, efficiency fixes"
 2026-11-22,llama.cpp,slot restore after a picture,,0.5-1.3,restore only,,"save 0.3 s; file 0.5-0.8 GB; 29 tokens re-read in 0.6-2 s instead of 19,000 in 19.8 s","lab notebook, efficiency fixes"
-2026-11-22,Krea 2 Turbo int8 (filter variants),"GPU hand-off, node only / node + LoRA / LoRA only",,37-39,end to end,,about 16 s inside ComfyUI for all three,"lab notebook, Krea 2 filter removal"
 2026-11-22,Krea 2 Turbo int8 + 4-step distill LoRA,"GPU hand-off, 4 steps",,61,end to end,,inside ComfyUI 20-29 s vs 19-22 s at 8 steps; dropped,"lab notebook, 4-step LoRA trial"
 2026-11-26,Krea 2 Turbo int8 + PolyStrata,"GPU hand-off by hand, 21.5K-token chat",,about 106,end to end,,"unload 1.3 s, picture 68 s, load 28.3 s, re-read 8.2 s",board test 11
 2026-11-26,Krea 2 Turbo int8 + PolyStrata,"GPU hand-off, automatic",,97,end to end,,,board test 11

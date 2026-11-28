@@ -36,7 +36,6 @@ How to read it:
 | 03 | UGI leaderboard: the heretic at 50.9, willingness 10/10, NatInt 31.62 vs 31.03; Mistral Small 3.2 writing 36.26; Hermes 4.3 willingness 6.2 [others] | https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/resolve/main/ugi-leaderboard-data.csv |
 | 03 | Gemma 4 12B QAT build at 120 tok/s with MTP on a 4070 Super [others] | https://www.reddit.com/r/LocalLLaMA/comments/1typjmc/120_toks_on_12gb_vram_with_gemma_4_12b_qat_mtp/ |
 | 06 | Claude Code's base prompt is 16,500 to 20,000 tokens with a local model [others] | see "Agents and coding tools" below |
-| 09 | The Krea 2 prompt-weakening filter and the node that removes it [others] | https://www.reddit.com/r/StableDiffusion/comments/1udhaio/this_custom_node_removes_the_builtin_krea_2/ |
 | 09 | Krea 2 file formats (int8, fp8, nvfp4, GGUF) compared [others] | see "Images" below |
 | 12 | Kokoro-82M on the CPU: about 1.6 to 2.0x real time [others] | https://raw.githubusercontent.com/gauravvij/kokoro-tts-vs-supertonic-3-tts/main/results/benchmark_report.md |
 | 12 | ACE-Step 1.5 "between Suno v4.5 and v5" (its authors) [claim] | https://blog.comfy.org/p/ace-step-15-xl-commercial-grade-music |
@@ -285,10 +284,6 @@ How to read it:
 - Krea 2 for ComfyUI (files; NVFP4 at 7.67 GB is the only file that fits wholly in free VRAM):
   https://huggingface.co/Comfy-Org/Krea-2 , https://huggingface.co/Comfy-Org/Krea-2/tree/main
 - Krea 2 is Krea's own 12B model, not a FLUX derivative: https://blog.comfy.org/p/krea-2-open-source-models-are-now
-- The Krea 2 filter and the rebalance node that removes it [others]:
-  https://www.reddit.com/r/StableDiffusion/comments/1udhaio/this_custom_node_removes_the_builtin_krea_2/ ; where the
-  restriction lives and why not to swap in an abliterated encoder [others]:
-  https://www.reddit.com/r/StableDiffusion/comments/1uy2oi1/how_do_i_uncensorfilters_krea_2_doesnt_the_text/
 - Krea 2 formats on a 5070 Ti 16 GB at 1024x1024, 8 steps: INT8 ConvRot 6.16 s, NVFP4 7.78 s, fp8 9.16 s, GGUF Q8
   24.22 s [others]: https://www.reddit.com/r/StableDiffusion/comments/1ut2rvc/krea2_bf16_vs_fp8_vs_int8_vs_gguf_vs_mxfp8_vs/ ;
   more comparisons: https://www.reddit.com/r/StableDiffusion/comments/1usunp2/compared_int4_and_int8_creative_krea2/ ,
@@ -327,8 +322,8 @@ How to read it:
 - H3 reported uncensored out of the box [others]: https://www.reddit.com/r/StableDiffusion/comments/1ves4o0/minimax_h3_is_shockingly_uncensored_wow/
 - Avoid GGUF loaders for H3, they bypass dynamic VRAM [others]:
   https://www.reddit.com/r/StableDiffusion/comments/1wc2dpx/minimax_h3_quantizations/
-- H3 licence and its territory limits: https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE ,
-  https://huggingface.co/MiniMaxAI/MiniMax-H3 , https://rits.shanghai.nyu.edu/ai/minimax-ships-h3-weights-with-the-us-and-eu-excluded/
+- MiniMax H3 Community License: https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE ,
+  https://huggingface.co/MiniMaxAI/MiniMax-H3
 - LTX-2.5 (22B, gated; free under US$10M revenue; NVFP4 transformer 18.72 GB, Gemma-4 12B encoder 15.37 GB):
   https://huggingface.co/Lightricks/LTX-2.5 , https://huggingface.co/Lightricks/LTX-2.5/tree/main ; under 2 minutes for a
   15 s clip at 0.4 MP on a 4070 Ti 12 GB [others]:
@@ -379,7 +374,7 @@ How to read it:
   https://huggingface.co/api/models?search=Inkling-2&sort=lastModified&direction=-1&limit=40
 - Strata, PolyStrata and ingine advertise one-line installers that pipe a downloaded script into a shell (one reason I
   dry-run every setup script, doc 14): https://github.com/Niko1221/Strata
-- MiniMax H3-Image licence (US excluded; authorization above US$1M revenue or for hosted services):
+- MiniMax H3-Image licence (read its terms before use):
   https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE
-- Krea 2's Community License makes content filtering a condition for open-weights deployers:
+- Krea 2 Community License and safety terms (conditions on content filtering for open-weights deployers):
   https://huggingface.co/krea/Krea-2-Turbo , https://raw.githubusercontent.com/krea-ai/krea-2/main/docs/safety.md

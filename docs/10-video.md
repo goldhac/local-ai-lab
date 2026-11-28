@@ -197,9 +197,7 @@ end**. Face, clothes and bag stayed the same from first to last frame, with bird
 
 ### 10. MiniMax H3: licence and download (2026-11-27, 9:53 pm)
 
-Earlier that day I had marked the H3 tests blocked: the licence grant excludes several regions, including the one this PC
-is in, and needs an application from there. I applied through MiniMax's licence page and received a licence authorisation by email at 9:53
-pm. Then I fetched the five files the template names (42.0 GB) and the full transformer (34.04 GB): 76.1 GB in all. My
+Used under MiniMax's H3 Community License; see its terms before use. Then I fetched the five files the template names (42.0 GB) and the full transformer (34.04 GB): 76.1 GB in all. My
 written expectation beforehand: the 34 GB full transformer is bigger than the 32 GB of RAM, so it might page or fail.
 
 ### 11. Test 20: H3-Tiny, first clip (10:15 to 10:27 pm)
@@ -335,7 +333,7 @@ later deleted).
 | Model | What I recorded |
 |---|---|
 | LTX-2.5 | Gated on Hugging Face; LTX-2 Community License. Free for entities under US$10M annual revenue per the model card. Its use policy (Attachment A) bans uses such as minors, non-consensual impersonation and harassment; item 5 requires labelling machine-made content when it is posted; item 19 bans disabling safety features or content filters. No filter or watermark was active in the local graph I ran, and I did not change one. No territorial exclusion is recorded, but I did not read the full licence text. |
-| MiniMax H3 | MiniMax Community License. The grant covers a territory defined as worldwide minus the EU, the UK, South Korea and the United States; the README links an application form for those regions. I applied and received authorisation before downloading. The licence text has been revised after release before, so check the current version. This is a reading of the text, not legal advice. |
+| MiniMax H3 | Used under MiniMax's H3 Community License; see its terms before use. |
 
 Links are in [16-sources.md](16-sources.md).
 

@@ -131,7 +131,7 @@ switch** (the same file ran at 136 or 179 tok/s depending on which apps were ope
 | 06 | [Tools](docs/06-tools.md) | Every MCP tool, its safety limit, and the failure that caused it |
 | 07 | [Prompt-injection security](docs/07-prompt-injection-security.md) | The planted-instruction rigs, results, hardening, what is open |
 | 08 | [Writing verification](docs/08-writing-verification.md) | Finish-check hook, claim auditor, CoVe, nine tuning rounds, blind grading |
-| 09 | [Images](docs/09-images.md) | ComfyUI + Krea 2, the GPU hand-off, the hidden filter, Qwen-Image edits |
+| 09 | [Images](docs/09-images.md) | ComfyUI + Krea 2, the GPU hand-off, a filter that never refuses, Qwen-Image edits |
 | 10 | [Video](docs/10-video.md) | LTX-2.5, the 41 s wall, two stages, picture-to-video, H3 vs LTX |
 | 11 | [Scan text](docs/11-scan-text.md) | Why AI editing failed on scans, OCR + font match + redraw, 24 of 24 |
 | 12 | [Audio and new abilities](docs/12-audio-and-new-abilities.md) | Ranking new abilities by control, cut-outs, music, speech |

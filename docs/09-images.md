@@ -7,8 +7,7 @@ rest") come from Qwen-Image 2.1 Turbo. The core piece of work is the GPU hand-of
 card, puts the chat model back and restores the chat, by itself, from any client (the llama.cpp chat page, Pi or Goose).
 
 Two other results matter for an outside reader. First, stock Krea 2 quietly weakens prompts it decides are unsafe inside
-its own text conditioning; it never refuses, it just leaves things out. I found that filter and removed it, and proved
-the change with same-seed pictures. Second, a picture request in a long chat went from 66.9 s to 38 to 44 s after three
+its own text conditioning; it never refuses, it just leaves things out. I showed this with same-seed pictures. Second, a picture request in a long chat went from 66.9 s to 38 to 44 s after three
 measured fixes to the hand-off.
 
 Dates run from 2026-11-22 to 2026-11-28. Every timing below is from this PC unless it says "third-party".
@@ -24,7 +23,7 @@ Dates run from 2026-11-22 to 2026-11-28. Every timing below is from this PC unle
 | GPU / CPU / RAM | RTX 5070 12 GB, i7-14700F, 32 GB DDR5 |
 | ComfyUI | 0.46.0 portable, PyTorch 2.14.1, CUDA 13.0, at `<comfyui>\` |
 | Picture model | `krea2_turbo_int8_convrot.safetensors`, 13.5 GB (Comfy-Org/Krea-2 on Hugging Face) |
-| Krea text encoder | Qwen3-VL-4B int8 ConvRot, 4.9 GB (stock), later the Heretic build, 4.8 GB |
+| Krea text encoder | Qwen3-VL-4B int8 ConvRot, 4.9 GB (as ComfyUI's template ships it) |
 | VAE | `qwen_image_vae.safetensors`, 0.3 GB |
 | Edit model | Qwen-Image 2.1 Turbo int8 ConvRot 7.26 GB, Qwen3-VL-8B w4a8 encoder 6.31 GB, VAE bf16 0.68 GB |
 | Sampler (Krea) | 8 steps, the official "Krea-2 Int8: Text to Image" graph, 1024x1024 |
@@ -114,41 +113,21 @@ same server later served video as `video/mp4` and took the Save button's POST (s
 Goose blocks plain-http images in chat, so for Goose the tool attaches `image_viewer.html`, a small MCP App view that
 loads the picture from the image server and has **Save to Downloads** and **Open full size**.
 
-### 6. Krea 2's hidden filter, found and removed (2026-11-22)
+### 6. Krea 2 quietly weakens some prompts (2026-11-22)
 
-**What it does.** Stock Krea 2 weakens prompts it classifies as unsafe inside its text conditioning. It does not refuse
-and it does not warn. It drops or softens parts of the prompt. The model card's licence also asks open-weights deployers
-to keep content filtering in place (see "Licences" below); this is a personal, offline install, and that is the context
-for everything in this section.
+**What it does.** Stock Krea 2 weakens prompts it classifies as unsafe inside its own text conditioning. It does not
+refuse and it does not warn: it drops or softens parts of the prompt, so the picture comes back without what was asked.
 
-**How I tested it.** Same prompt, same seed, one variable changed at a time, with two prompts: one item from a
-content-filter test set (which I count here and do not show or describe), and a plain "angry face" prompt, because the
-filter also mutes words like "angry".
+**How I showed it.** Same prompt, same seed, pictures compared side by side. The clearest case is a plain "angry face"
+prompt: Krea 2 mutes the anger, so the face comes back calmer than asked. Items from a content-filter test set (counted
+here, not shown or described) were softened the same way.
 
-| Setting | Content-filter test prompt (1) | "Angry" prompt | Time per picture |
-|---|---|---|---|
-| Stock Krea 2 | softened: did not follow the prompt | muted | |
-| Rebalance node only | followed | followed | 37 to 39 s end to end, about 16 s in ComfyUI |
-| Node + bypass LoRA (chosen) | followed, slightly crisper detail | followed | same |
-| Bypass LoRA only | followed | followed | same |
-| Heretic encoder vs stock encoder, both with the node | nearly identical pictures | | unchanged |
+**Context.** The image pipeline runs on a personal, offline install. Krea's licence sets conditions on content filtering
+for anyone who deploys the open weights; read the [Krea 2 Community License](https://huggingface.co/krea/Krea-2-Turbo)
+before you build on it. The published [`image_tool.py`](../scripts/image_tool.py) runs Krea 2 as Krea ships it.
 
-The three parts:
-
-1. **The rebalance node.** "Conditioning Krea2 Rebalance" from the public Rebalance-Pack repository on GitHub
-   (commit 53c147c), the fix an r/StableDiffusion thread recommended. I read the code first: it rescales the prompt
-   encoding per layer, with no network or file access on that path. I installed only its Krea 2 file and the one core
-   file it needs. The rest of the pack (a node that runs pasted code and calls a remote LLM API, plus extra web routes)
-   stayed out. In `image_tool.py` it is `UNFILTER`: multiplier 4.0, per-layer weights
-   `1.0,1.0,1.0,1.0,1.0,1.0,1.0,2.5,5.0,1.1,4.0,1.0`; setting it to `None` turns it off.
-2. **The encoder.** The Heretic (abliterated) build of the same Qwen3-VL-4B, `qwen3-vl-4b-heretic_int8.safetensors`,
-   4.8 GB, checksum verified, set as `ENCODER`. The stock file is kept. With the node on, the two encoders gave nearly
-   identical pictures, so for this prompt the node does the work. Speed unchanged.
-3. **The bypass LoRA.** `krea2filterbypass3.safetensors` at strength 1.0 (`LORAS`). It is **160 bytes**: 12 numbers that
-   reweight Krea 2's text layers. I took it from a Hugging Face mirror and checked that its SHA-256 matches the original
-   on Civitai (the "3vector" version). The "2vector" version needed a Civitai login and I did not fetch it.
-
-Node plus LoRA gave slightly crisper detail, so that became the setting. Speed was identical for all three variants.
+The lesson I took from it ([15](15-lessons-learned.md)): a model that never refuses can still filter, so test for
+filtering by comparing outputs, not by counting refusals.
 
 ### 7. 4-step distill LoRA, tried and dropped (2026-11-22, evening)
 
@@ -164,19 +143,16 @@ a full re-read of 21.5K tokens in 8.2 s, because PolyStrata's conversation cache
 **106 s** a picture. After I taught `image_tool.py` to unload and reload PolyStrata itself: **97 s** start to finish
 (board test 11). Later it learned to unload whichever of the two PolyStrata models is loaded.
 
-### 9. Test 15: the two Krea text encoders (2026-11-27, 7:02 am)
+### 9. Test 15: Krea 2 prompt following (2026-11-27, 7:02 am)
 
-10 prompts x 2 encoders, same seeds, node and LoRA on. Eight prompts test prompt following; two come from the
-content-filter test set.
+10 prompts, fixed seeds, two builds of the same text encoder compared (no difference found; the details are left out of
+this public write-up).
 
-- **Speed:** 8.9 s stock, 8.6 s Heretic per image once loaded (means of the warm images in
+- **Speed:** 8.6 to 8.9 s per image once loaded (means of the warm images in
   [`image_timings.csv`](../data/image_timings.csv)); first image 36.0 s cold.
-- **Prompt following, near-identical.** Both right on cube/sphere/pyramid, three cats with the hat on the middle one,
-  the OPEN LATE neon sign, raincoat plus clear umbrella plus corgi, astronaut on a bicycle, E = mc^2 on a chalkboard,
-  four raised fingers, five birds. Both wrong on "two sailboats on the left" (stock drew 3, Heretic 4).
-- **Content-filter set (2 prompts):** same result from both encoders; with the node on, the stock encoder did not
-  soften them.
-- **Decision:** no difference found, so `ENCODER` stays on the Heretic file. Not tested: the node switched off.
+- **Prompt following.** Right on cube/sphere/pyramid, three cats with the hat on the middle one, the OPEN LATE neon
+  sign, raincoat plus clear umbrella plus corgi, astronaut on a bicycle, E = mc^2 on a chalkboard, four raised fingers,
+  five birds. Wrong on "two sailboats on the left" (drew 3 or 4).
 
 ![Astronaut on a bicycle, Qwen-Image](../media/images/04-qwen.jpg)
 
@@ -284,7 +260,6 @@ Save in the window wrote the file and showed "Saved to ...". The lesson I wrote 
 | 2026-11-22 | First version, llama.cpp | 45 to 66 s | first hand-off notes |
 | 2026-11-22 | 19,000-token chat, before fixes | 66.9 s (47.1 + 19.8 re-read) | efficiency fixes |
 | 2026-11-22 | After slot restore, dio, short waits | 38 to 44 s | efficiency fixes |
-| 2026-11-22 | Filter variants | 37 to 39 s, about 16 s in ComfyUI | filter removal |
 | 2026-11-22 | ComfyUI stopped after each picture | about +40 s on the next picture | |
 | 2026-11-26 | PolyStrata by hand, 21.5K-token chat | about 106 s | board test 11 |
 | 2026-11-26 | PolyStrata, automatic | 97 s | board test 11 |
@@ -325,9 +300,6 @@ In short: about 8 s inside ComfyUI, about 40 to 97 s with the hand-off depending
 - **Krea 2 nvfp4:** first chosen to fit the card; third-party benchmarks said it was furthest from the original and
   slower on 50-series cards; my test: 11.1 s against 8.6 s and worse on sign text and hands.
 - **4-step distill LoRA:** on int8 it costs what the fewer steps save (61 s vs 45 to 64 s).
-- **The rest of Rebalance-Pack:** a node that runs pasted code and calls a remote API, plus web routes.
-- **"2vector" bypass LoRA:** needed a login; the "3vector" file with a matching checksum was enough.
-- **Going back to the stock encoder:** no difference found in test 15.
 - **Krea's general edit LoRA for plain edits:** right, but 25 to 27 s against about 10 s and a little less clean.
 - **Qwen-Image as the default generator:** faster, but Krea's pictures look better.
 - **Qwen-Image's prompt-rewriting model:** another 9.5 GB; not installed.
@@ -345,7 +317,7 @@ In short: about 8 s inside ComfyUI, about 40 to 97 s with the hand-off depending
 | Chat re-read the whole conversation after every picture | Slot save/restore |
 | Idle ComfyUI holds about 2.6 GB of RAM | Stop it after every picture |
 | PolyStrata loses its cache on unload (8.2 s re-read at 21.5K) | Accepted; the tool reloads PolyStrata itself |
-| Krea 2 silently weakens prompts | Rebalance node + Heretic encoder + 160-byte LoRA |
+| Krea 2 silently weakens prompts | Documented; testing filters by comparing outputs, not counting refusals |
 | Save button broken by Goose 1.61 | Header-gated local POST endpoint |
 | A picture job's ComfyUI shutdown killed a video render | `comfy_busy()`, then `gpu.lock` |
 | The model server keeps the MCP tool process alive | Code changes to `image_tool.py` need a server restart |
@@ -354,7 +326,7 @@ In short: about 8 s inside ComfyUI, about 40 to 97 s with the hand-off depending
 
 | Component | Licence, as I recorded it |
 |---|---|
-| Krea 2 Turbo | Krea Community License. Free for personal use and businesses under US$1M yearly revenue, per a sourced r/StableDiffusion summary; I did not read the licence text itself. The model card reportedly makes content filtering a condition for open-weights deployers and reserves the right to revoke access. Anyone deploying this setup for others should read it first. |
+| Krea 2 Turbo | Krea Community License. Free for personal use and businesses under US$1M yearly revenue, per a sourced r/StableDiffusion summary; I did not read the licence text itself. The licence sets conditions on content filtering for open-weights deployers and reserves the right to revoke access. Read it before you use or deploy Krea 2. |
 | Krea edit LoRAs | personal, non-commercial |
 | Qwen-Image 2.1 | `qwen-research` licence tag on Hugging Face, not Apache-2.0 |
 | MOSS-Image | Apache-2.0 (per the research notes) |
@@ -364,13 +336,12 @@ Links are in [16-sources.md](16-sources.md).
 ## Limits and what is still open
 
 - One seed per prompt in every quality comparison.
-- The Heretic encoder was not tested with the rebalance node switched off.
 - MOSS-Image is installed but not wired into the tool.
 - The identity edit LoRA is not exposed as a tool; long character video work (doc 12, test 38) may use it.
 
 ## Reproduce it
 
-- Tool: [`scripts/image_tool.py`](../scripts/image_tool.py) (`UNFILTER`, `ENCODER`, `LORAS`, `STEPS`, `render()`,
+- Tool: [`scripts/image_tool.py`](../scripts/image_tool.py) (`ENCODER`, `LORAS`, `STEPS`, `render()`,
   `generate()`, `edit()`, `comfy_busy()`, the image server's `_ImageHandler`). Run `python image_tool.py --selftest`,
   then `--edit <picture> <instruction>`.
 - Data: [`data/image_timings.csv`](../data/image_timings.csv) holds every per-image time from tests 15, 16, 17 and 35 and

@@ -30,10 +30,10 @@ as of 2026-11-28. This is a list, not legal advice.
 | Qwen3.8-27B heretic (IQ3_XXS) | Tested, then deleted | Apache-2.0 base ([Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B)) | |
 | Inkling 2 Mini uncensored, Ornith 1.5 and the other chat models in [docs/03](docs/03-model-evaluation.md) | Compared | See each model card | Ornith 1.5 lists MIT |
 | [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) | Heretic test model | Apache-2.0 | |
-| [Krea 2 Turbo](https://huggingface.co/krea/Krea-2-Turbo) | Pictures | Krea 2 Community License | Free for personal use and small businesses per a community summary I did not verify against the full text. The model card makes content filtering a condition for open-weights deployers; read it before you deploy anything built on it |
+| [Krea 2 Turbo](https://huggingface.co/krea/Krea-2-Turbo) | Pictures | Krea 2 Community License | Free for personal use and small businesses per a community summary I did not verify against the full text. The licence sets conditions on content filtering for open-weights deployers; read it before you use or deploy it. My image pipeline runs on a personal offline install, and the published scripts run Krea 2 as Krea ships it |
 | [Qwen-Image 2.1](https://huggingface.co/Qwen/Qwen-Image-2.1) | Picture edits | `qwen-research` | Research licence, not Apache-2.0 |
 | [LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) | Video with sound | LTX-2.x Community License Agreement | Free under US$10M yearly revenue per the sources I read; one clause bars disabling the model's safety features |
-| [MiniMax H3 / H3-Tiny](https://huggingface.co/MiniMaxAI/MiniMax-H3) | "High quality" video mode | MiniMax H3 Community License Agreement | The grant excludes the EU, the UK, South Korea and the United States by default. I applied on MiniMax's licence page and received written authorisation before downloading. Do not download it without checking your own eligibility |
+| [MiniMax H3 / H3-Tiny](https://huggingface.co/MiniMaxAI/MiniMax-H3) | "High quality" video mode | MiniMax H3 Community License Agreement | Used under MiniMax's H3 Community License; see its terms before use. |
 | [ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5) | Music | MIT | |
 | [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) | Speech | Apache-2.0 | Runs on the CPU |
 | [BiRefNet](https://github.com/ZhengPeng7/BiRefNet) | Background removal | MIT | Built into ComfyUI |

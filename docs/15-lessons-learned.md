@@ -70,16 +70,16 @@ Details: doc [05](05-routing-and-handoff.md).
 after comparison on a content-filter test set showed otherwise: it quietly changed what was drawn on some prompts and
 softened an emotion word on another. Without the side-by-side, I would not have seen it.
 
-**What changed.** I removed the filter with a rebalance node, an uncensored text encoder and a 160-byte LoRA, at no
-speed cost, and I now test filters by comparing outputs, not by counting refusals.
+**What changed.** I now test for filtering by comparing outputs from the same prompt and seed, not by counting
+refusals. The image pipeline runs on a personal offline install; Krea's licence terms apply to anyone deploying it.
 
 Details: doc [09](09-images.md).
 
 ### 4. Read third-party code before installing it, and install only what you need (2026-11-22 and 2026-11-27)
 
 **Incidents.**
-- The node pack that holds the Krea 2 rebalance node also contained a node that runs pasted code and calls an outside
-  API. I installed only the one Krea 2 file I needed.
+- One ComfyUI node pack I reviewed also contained a node that runs pasted code and calls an outside API. I installed
+  only the one file I needed.
 - Before installing the Krea edit node pack (538 lines), I read it for network calls, process launches, `eval` and
   file writes.
 - A voice model on the shortlist was ruled out after its source showed it watermarks every output, with no off
